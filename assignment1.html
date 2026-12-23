@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Smart Surveillance System</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #eef3fa;
+    color: #172b4d;
+}
+
+header {
+    background: #082b59;
+    color: white;
+    padding: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header h1 { font-size: 23px; }
+
+.live {
+    background: #16a36a;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+nav {
+    background: white;
+    padding: 15px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 8px #0001;
+}
+
+nav button, .action {
+    border: none;
+    background: #0c5bb5;
+    color: white;
+    padding: 11px 17px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+nav button:hover, .action:hover {
+    background: #083c79;
+}
+
+.container {
+    padding: 25px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+h2 { margin-bottom: 18px; }
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0001;
+    border-left: 5px solid #1475d1;
+}
+
+.card h3 {
+    color: #526781;
+    font-size: 14px;
+}
+
+.number {
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 12px;
+    color: #0c4b91;
+}
+
+.section {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #0001;
+}
+
+.cameras {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 18px;
+}
+
+.camera {
+    background: #102b49;
+    color: white;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.camera-screen {
+    height: 145px;
+    margin: 12px 0;
+    background: linear-gradient(135deg,#263d57,#7893a9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #9bb5ce;
+    border-radius: 6px;
+    font-size: 40px;
+}
+
+.status {
+    color: #50e6a0;
+    font-size: 13px;
+}
+
+.alert {
+    padding: 13px;
+    margin-top: 10px;
+    background: #fff1e8;
+    border-left: 4px solid #e77b27;
+    border-radius: 5px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th, td {
+    text-align: left;
+    padding: 13px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background: #eaf2fc;
+}
+
+.table-wrap { overflow-x: auto; }
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+}
+
+input, select {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    margin: 5px;
+}
+
+.hidden { display: none; }
+
+@media(max-width:600px) {
+    .container { padding: 12px; }
+    header h1 { font-size: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>AI-Based Smart Surveillance System</h1>
+        <p>Intelligent Security Monitoring Dashboard</p>
+    </div>
+    <span class="live">● SYSTEM ONLINE</span>
+</header>
+
+<nav>
+    <button onclick="showSection('dashboard')">Dashboard</button>
+    <button onclick="showSection('cameras')">Cameras</button>
+    <button onclick="showSection('alerts')">Alerts</button>
+    <button onclick="showSection('incidents')">Incident History</button>
+    <button onclick="showSection('settings')">Settings</button>
+</nav>
+
+<div class="container">
+
+<section id="dashboard">
+    <h2>Security Overview</h2>
+
+    <div class="stats">
+        <div class="card">
+            <h3>Total Cameras</h3>
+            <div class="number" id="cameraCount">4</div>
+        </div>
+
+        <div class="card">
+            <h3>Active Cameras</h3>
+            <div class="number">4</div>
+        </div>
+
+        <div class="card">
+            <h3>Human Detections</h3>
+            <div class="number" id="humanCount">12</div>
+        </div>
+
+        <div class="card">
+            <h3>Vehicle Detections</h3>
+            <div class="number" id="vehicleCount">5</div>
+        </div>
+
+        <div class="card">
+            <h3>Security Alerts</h3>
+            <div class="number" id="alertCount">2</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Monitoring Overview</h2>
+        <p>Monitor camera status and review simulated detection events.</p>
+        <br>
+        <button class="action" onclick="simulateDetection()">
+            Run AI Detection Demo
+        </button>
+        <button class="action" onclick="resetDemo()">
+            Reset Demo
+        </button>
+        <p id="demoMessage" style="margin-top:15px;color:#087443;"></p>
+    </div>
+
+    <div class="section">
+        <h2>Recent Security Alerts</h2>
+        <div id="recentAlerts">
+            <div class="alert">⚠ Suspicious movement detected - Camera 02</div>
+            <div class="alert">⚠ Vehicle detected - Camera 04</div>
+        </div>
+    </div>
+</section>
+
+<section id="cameras" class="hidden">
+    <h2>Camera Monitoring</h2>
+    <div class="cameras">
+        <div class="camera">
+            <h3>Camera 01 - Main Gate</h3>
+            <div class="camera-screen">📹</div>
+            <p class="status">● Online</p>
+            <p>Area: Entrance</p>
+        </div>
+
+        <div class="camera">
+            <h3>Camera 02 - Parking Area</h3>
+            <div class="camera-screen">📹</div>
+            <p class="status">● Online</p>
+            <p>Area: Parking</p>
+        </div>
+
+        <div class="camera">
+            <h3>Camera 03 - Corridor</h3>
+            <div class="camera-screen">📹</div>
+            <p class="status">● Online</p>
+            <p>Area: Building</p>
+        </div>
+
+        <div class="camera">
+            <h3>Camera 04 - Back Gate</h3>
+            <div class="camera-screen">📹</div>
+            <p class="status">● Online</p>
+            <p>Area: Exit</p>
+        </div>
+    </div>
+    <p style="margin-top:15px;color:#64748b;">
+        Demo camera panels only. No real CCTV feeds are connected.
+    </p>
+</section>
+
+<section id="alerts" class="hidden">
+    <h2>Security Alerts</h2>
+
+    <div class="section">
+        <label>Filter alerts:</label>
+        <select id="filter" onchange="filterAlerts()">
+            <option value="all">All Alerts</option>
+            <option value="Human">Human</option>
+            <option value="Vehicle">Vehicle</option>
+            <option value="Movement">Movement</option>
+        </select>
+        <div id="alertList"></div>
+    </div>
+</section>
+
+<section id="incidents" class="hidden">
+    <h2>Incident History</h2>
+    <div class="section table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Camera</th>
+                    <th>Event</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="incidentTable">
+                <tr>
+                    <td>09:15 AM</td>
+                    <td>Camera 02</td>
+                    <td>Suspicious Movement</td>
+                    <td>Under Review</td>
+                </tr>
+                <tr>
+                    <td>10:20 AM</td>
+                    <td>Camera 04</td>
+                    <td>Vehicle Detected</td>
+                    <td>Verified</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section id="settings" class="hidden">
+    <h2>Governance & Control</h2>
+    <div class="section">
+        <h3>Privacy and Monitoring Settings</h3>
+        <br>
+        <label>
+            <input type="checkbox" checked>
+            Enable monitoring simulation
+        </label>
+        <br>
+        <label>
+            <input type="checkbox" checked>
+            Enable alert notifications
+        </label>
+        <br>
+        <label>
+            <input type="checkbox">
+            Enable privacy mode
+        </label>
+        <br><br>
+        <button class="action" onclick="alert('Demo settings saved!')">
+            Save Settings
+        </button>
+    </div>
+</section>
+
+</div>
+
+<footer>
+    AI-Based Smart Surveillance System | Interactive Project Demonstration
+</footer>
+
+<script>
+let humans = 12;
+let vehicles = 5;
+let alerts = [
+    {type:"Movement",camera:"Camera 02",event:"Suspicious Movement"},
+    {type:"Vehicle",camera:"Camera 04",event:"Vehicle Detected"}
+];
+
+function showSection(id) {
+    document.querySelectorAll('.container > section').forEach(section => {
+        section.classList.add('hidden');
+    });
+    document.getElementById(id).classList.remove('hidden');
+    if(id === "alerts") renderAlerts();
+}
+
+function updateDashboard() {
+    document.getElementById('humanCount').textContent = humans;
+    document.getElementById('vehicleCount').textContent = vehicles;
+    document.getElementById('alertCount').textContent = alerts.length;
+}
+
+function simulateDetection() {
+    humans++;
+    vehicles++;
+
+    const types = ["Human","Vehicle","Movement"];
+    const type = types[Math.floor(Math.random()*types.length)];
+    const camera = "Camera 0" + (Math.floor(Math.random()*4)+1);
+
+    const eventNames = {
+        Human:"Human Detected",
+        Vehicle:"Vehicle Detected",
+        Movement:"Suspicious Movement"
+    };
+
+    const event = eventNames[type];
+
+    alerts.unshift({type,camera,event});
+
+    const time = new Date().toLocaleTimeString();
+
+    const row = document.createElement("tr");
+    row.innerHTML = `
+        <td>${time}</td>
+        <td>${camera}</td>
+        <td>${event}</td>
+        <td>New Alert</td>
+    `;
+    document.getElementById('incidentTable').prepend(row);
+
+    const box = document.createElement("div");
+    box.className = "alert";
+    box.textContent = "⚠ " + event + " - " + camera;
+    document.getElementById('recentAlerts').prepend(box);
+
+    document.getElementById('demoMessage').textContent =
+        "Demo detection completed: " + event + " at " + camera;
+
+    updateDashboard();
+}
+
+function renderAlerts() {
+    const list = document.getElementById('alertList');
+    list.innerHTML = "";
+
+    const filter = document.getElementById('filter').value;
+    const filtered = alerts.filter(a =>
+        filter === "all" || a.type === filter
+    );
+
+    if(filtered.length === 0) {
+        list.textContent = "No alerts found.";
+        return;
+    }
+
+    filtered.forEach(a => {
+        const div = document.createElement("div");
+        div.className = "alert";
+        div.textContent = "⚠ " + a.event + " - " + a.camera;
+        list.appendChild(div);
+    });
+}
+
+function filterAlerts() {
+    renderAlerts();
+}
+
+function resetDemo() {
+    humans = 12;
+    vehicles = 5;
+    alerts = [
+        {type:"Movement",camera:"Camera 02",event:"Suspicious Movement"},
+        {type:"Vehicle",camera:"Camera 04",event:"Vehicle Detected"}
+    ];
+
+    document.getElementById('recentAlerts').innerHTML =
+        '<div class="alert">⚠ Suspicious movement detected - Camera 02</div>' +
+        '<div class="alert">⚠ Vehicle detected - Camera 04</div>';
+
+    document.getElementById('incidentTable').innerHTML =
+        '<tr><td>09:15 AM</td><td>Camera 02</td><td>Suspicious Movement</td><td>Under Review</td></tr>' +
+        '<tr><td>10:20 AM</td><td>Camera 04</td><td>Vehicle Detected</td><td>Verified</td></tr>';
+
+    document.getElementById('demoMessage').textContent =
+        "Demo has been reset.";
+
+    updateDashboard();
+    renderAlerts();
+}
+
+updateDashboard();
+</script>
+
+</body>
+</html>
